@@ -1,35 +1,27 @@
-# Authority, Backlinks & Brand Reputation Analysis — Qryptex
+# Authority, Backlinks & Public Mention Analysis — Qryptex
 
 **Analysis Date:** 2026-12-07
 
 ---
 
-## 1. Current External Footprint (Observed via Search)
+## 1. Observed External Footprint
 
-* **Indexed Primary Pages:** `site:qryptex.in` returned zero indexed pages for `https://qryptex.in/` on 2026-12-07.
-* **Known Subdomain / App References:** `turfbay.qryptex.in` (*TurfBay Owner*) appears in search results associated with `contact@qryptex.in` / `team@qryptex.in`.
-* **Social Profiles Linked in Codebase:**
-  * `https://www.linkedin.com/company/qryptex-in/`
-  * `https://www.instagram.com/qryptex.in/`
-* **Institutional / Event Signals in Repo:**
-  * Jeganmatha School workshop documented on `/events`.
-  * `src/assets/bdu.png` and `src/assets/qiskit-badge.png` exist in the repository (not currently displayed or linked publicly).
-* **Brand Name Collision:** `qryptex.ai` holds third-party visibility for `"Qryptex"` + post-quantum cryptography queries.
-
-*Note: Automated backlink crawl databases (Ahrefs, Semrush, Majestic, GSC Links report) were not available in this environment.*
+* **GitHub:** `https://github.com/sureshKrishna05/Qryptex-V2` (public Astro source repository referencing `https://qryptex.in`).
+* **Subdomain / App Footprint:** `turfbay.qryptex.in` on Google Play Store (*TurfBay* / *TurfBay Owner*, listing `contact@qryptex.in`).
+* **Declared Social Profiles:** `https://www.linkedin.com/company/qryptex-in/` and `https://www.instagram.com/qryptex.in/`.
+* **In-Repo Event/Institution Assets:** Jeganmatha School workshop (`/events`), plus unused `bdu.png` and `qiskit-badge.png` in `src/assets/`.
+* **Missing Data (Requires External Tools):** Automated domain rating and full referring-domain export (Ahrefs, Semrush, GSC Links report) were unavailable in this environment.
 
 ---
 
-## 2. Legitimate Authority-Building Priorities (Zero-Spam Policy)
+## 2. Prioritized Legitimate Authority & Outreach Plan
 
-All external submissions, profile creation, and publications require explicit user execution/approval:
-
-| Priority | Opportunity | Why It Matters | Action Required |
+| Priority | Initiative | Legitimacy & Authority Value | Action Required (Owner Authorization) |
 | :---: | :--- | :--- | :--- |
-| **P0** | **Google Search Console & Bing Webmaster Submission** | Resolves unindexed `qryptex.in` primary routes and separates corporate pages from `turfbay.qryptex.in`. | Verify domain DNS & submit `sitemap-index.xml`. |
-| **P1** | **NAP & Profile Consistency Across Owned Profiles** | Reinforces `Qryptex` = `https://qryptex.in` (vs. `qryptex.ai`). | Ensure LinkedIn, GitHub organization, Instagram, and Google Business Profile (if applicable) link to `https://qryptex.in` with identical tagline/description. |
-| **P1** | **Institutional & Event Backlinks** | `.edu` / `.ac.in` / school and university event recaps carry high local trust and real referral authority. | Request legitimate event/workshop recap links from partner institutions (e.g., Jeganmatha School, university events, IBM Qiskit community events where genuinely participated). |
-| **P2** | **Open-Source Security / PQC Tooling & GitHub Presence** | Technical artifacts (checklists, PQC migration scripts, Astro/DevSecOps templates) earn organic developer citations and AI grounding references. | Publish original open-source tools/benchmarks under an official Qryptex GitHub org linking to `https://qryptex.in`. |
-| **P2** | **Curated Indian Startup & B2B Verification Profiles** | Establishes entity presence in Indian tech/deep-tech directories (Startup India / DPIIT, iTNT Hub, reputable B2B profiles like Clutch). | Apply manually only to legitimate, verified startup/industry portals. |
+| **P0** | **GSC + Bing Verification & Live Deployment** | Prerequisite before external links pass canonical equity cleanly to `https://qryptex.in/`. | Deploy branch, fix `www` 526 error, verify DNS TXT. |
+| **P1** | **Unify Brand Profiles (`qryptex.in`)** | Counteracts `qryptex.ai` collision and TurfBay app conflation. | Standardize LinkedIn, Instagram, and an official GitHub Organization (`github.com/qryptex-in` or `sureshKrishna05`) to link `https://qryptex.in` with consistent corporate positioning. |
+| **P1** | **Educational & Workshop Recap Links** | Genuine local/academic citations from events already conducted. | Request verified event recaps/links from Jeganmatha School or university workshops where Qryptex legitimately presented. |
+| **P2** | **Open-Source Security / PQC Checklists & Tools** | High-trust developer backlinks and AI grounding citations. | Publish open-source DevSecOps / PQC readiness scripts or checklists on GitHub linking back to `https://qryptex.in/services/cybersecurity`. |
+| **P2** | **Verified Indian Startup Ecosystems** | Regional entity confirmation in Tamil Nadu & India. | Submit legitimately to Startup India (DPIIT), Tamil Nadu Startup & Innovation Mission (StartupTN / iTNT Hub), and verified B2B profiles. |
 
-**Explicitly Prohibited:** Paid link schemes, automated directory blasts, PBNs, or fabricated awards/certifications/testimonials.
+**Prohibited:** Link buying, automated directory blasts, PBNs, or fabricated partnerships/testimonials.

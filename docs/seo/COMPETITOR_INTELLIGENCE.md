@@ -1,37 +1,26 @@
-# Competitor Intelligence & Keyword Gap Matrix — Qryptex
+# Competitor Intelligence & Realistic Keyword Strategy — Qryptex
 
 **Analysis Date:** 2026-12-07
 
 ---
 
-## 1. Competitive Landscape by Service Pillar
+## 1. Competitor Landscape (Verified via Live Search)
 
-### A. Application Security & VAPT (India)
-* **Key Competitors:** Astra Security, Indusface, SecureLayer7, Qualysec, Payatu, CyberNX, StrongBox IT.
-* **How They Win:** Dedicated landing pages per service (`API pentesting`, `Cloud pentesting`, `SOC 2 readiness`), transparent methodologies, downloadable sample audit reports, CERT-In / CREST trust badges, and active security research blogs.
-* **Realistic Angle for Qryptex:** Do **not** chase broad terms like *"cybersecurity company in India"* first. Compete on **DevSecOps + Secure-by-Design engineering + PQC readiness** for modern cloud/AI stacks.
-
-### B. Enterprise AI Automation & Private RAG/Agents
-* **Key Competitors:** LeewayHertz, Simform, Trigma, Quytech, Quantiphi, specialized `n8n`/LangChain agencies.
-* **How They Win:** Architecture diagrams, industry-specific RAG/agent case studies, security/compliance explainers (VPC hosting, zero data retention), and technical tutorials.
-* **Realistic Angle for Qryptex:** **"Security-first private AI"**—bridging cybersecurity + private VPC LLM/RAG engineering (where pure automation agencies lack offensive security credibility).
-
-### C. Post-Quantum Cryptography (PQC) & Quantum-Safe Engineering
-* **Key Competitors:** QNu Labs (Bengaluru / IITM Research Park roots), QryptShield (IIT Kanpur), Intrust Innovation Labs (Chennai), JISA Softech, SETS (Chennai), plus **brand-name collision with `qryptex.ai`**.
-* **How They Win:** Whitepapers on NIST PQC standards (FIPS 203 ML-KEM, FIPS 204 ML-DSA), Harvest-Now-Decrypt-Later migration guides, academic/institutional affiliations, and dedicated PQC product/consulting pages.
-* **Realistic Angle for Qryptex:** Leverage Qryptex's existing Tamil Nadu roots (e.g., Bharathidasan University / Qiskit badge assets if authorized to publish, institutional workshops) + dedicated PQC migration readiness content.
-
-### D. Custom Software & Legacy Modernization
-* **Key Competitors:** Mid-market Indian full-stack engineering studios.
-* **Realistic Angle for Qryptex:** Position around **secure-by-design custom platforms** and **AI + security integration**, rather than generic "web/app development".
+| Category | Observed Leaders in Search | Why They Rank / Get Cited | Realistic Qryptex Opportunity |
+| :--- | :--- | :--- | :--- |
+| **Application Security / VAPT (India)** | Astra Security, Indusface, SecureLayer7, CyberNX, Payatu, Kratikal | Dedicated pentest service pages, OWASP/SOC 2 checklists, CERT-In/CREST badges, sample reports | Target **DevSecOps CI/CD security + Zero Trust cloud posture + secure-by-design audits** for modern SaaS/AI teams rather than broad head terms. |
+| **Post-Quantum Cryptography (India & Namesake)** | QNu Labs (Bengaluru / IITMRP), QryptShield (IIT Kanpur), Intrust Innovation Labs (Chennai), SETS (Chennai), **`qryptex.ai`** | NIST FIPS 203/204 guides, hardware/SDK docs, institutional research & PKI Consortium mentions | Publish original **PQC readiness & migration consulting** content clearly branded **Qryptex (`qryptex.in`, India)** to differentiate from `qryptex.ai`. |
+| **Enterprise AI & Agents (India)** | Fractal, Quantiphi, LeewayHertz, Simform, Trigma, Quytech, Levarus | Architecture diagrams, industry RAG/agent case studies, private-cloud compliance guides | Position on **"Cybersecurity-first Private VPC AI & RAG"**—combining offensive security red-teaming with AI agent engineering. |
+| **Tamil Nadu Cybersecurity Ecosystem** | COSGrid Networks, CodeSecure Solutions, SecurSi, Einshield, Vaeto, SNS | Regional startup directory profiles (`tamilnadustartupmap.com`, `startupblink.com`), Chennai/TN tech mentions | Claim regional visibility for **cybersecurity workshops, Linux/cloud hardening, and security engineering in Tamil Nadu / India**. |
 
 ---
 
-## 2. Competitor Gap Matrix & Realistic Keyword Targets
+## 2. Prioritized Keyword Clusters (Avoid Unrealistic Head Terms First)
 
-| Segment | Unrealistic Head Terms (Avoid First) | Realistic Winnable Targets | Current Qryptex Gap |
-| :--- | :--- | :--- | :--- |
-| **Cybersecurity** | `cybersecurity companies in India` | `DevSecOps consulting for startups India`, `Zero trust cloud security architecture`, `secure-by-design application audit` | No PQC/compliance checklists, no case studies, no service-specific FAQs. |
-| **PQC / Deep-Tech** | `quantum computing` | `post-quantum cryptography readiness assessment`, `PQC migration consulting India`, `Qryptex cybersecurity India` | PQC only appears in 1 paragraph on `/about`; no dedicated landing page or articles. |
-| **Enterprise AI** | `AI companies in India` | `private VPC RAG engineering`, `enterprise LLM security red teaming`, `secure document intelligence automation` | Good `/services/ai-solutions` structure, but zero technical deep-dives or reference architectures. |
-| **Regional / Workshops** | `software company India` | `cybersecurity workshop Tamil Nadu`, `technical security training institutions India` | `/events` has 14 gallery photos with minimal narrative context (`1` sentence about Jeganmatha School). |
+* **Avoid initially (too competitive):** `cybersecurity companies in India`, `AI companies in India`, `software development company`.
+* **Target realistically (high commercial fit, lower competition):**
+  1. `Qryptex cybersecurity India` / `Qryptex qryptex.in` (branded entity recovery)
+  2. `post-quantum cryptography readiness consulting India`
+  3. `private enterprise RAG security architecture` / `LLM red teaming and AI security`
+  4. `DevSecOps CI/CD integration and cloud posture consulting`
+  5. `cybersecurity technical workshops Tamil Nadu`

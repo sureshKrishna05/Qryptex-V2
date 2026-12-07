@@ -1,45 +1,42 @@
-# AI Search Visibility Assessment — Qryptex
+# AI Search Visibility Experiment — Qryptex (`https://qryptex.in`)
 
-**Assessment Date:** 2026-12-07  
-**Domain Tested:** `https://qryptex.in`
-
----
-
-## 1. Methodology & Tooling Honesty
-
-* **Directly Tested Surface:** Grounded Google Search / Gemini search tool (`search_web`) executed on **2026-12-07** with global/India-oriented commercial prompts.
-* **Not Directly Queryable in This Environment:** Interactive logged-in UIs or paid APIs for **ChatGPT Search**, **Google AI Mode**, **Microsoft Copilot**, **Perplexity**, **Google Search Console**, and **Bing Webmaster Tools AI Performance** (no account credentials or browser sessions provided). Those platforms are marked **BLOCKED / REQUIRES ACCESS** below—no visibility counts or citations were invented.
+**Experiment Date:** 2026-12-07 (`20:35–20:42 IST`)  
+**Tooling Used:** Google Grounded Search (`search_web` API).  
+**Platforms Without Direct Credentials/UI Access:** ChatGPT Search, Perplexity, Microsoft Copilot, Google AI Mode, Bing Webmaster Tools AI Performance (marked `NOT TESTED / REQUIRES ACCESS`—zero counts invented).
 
 ---
 
-## 2. Observed Query Results (2026-12-07)
+## 1. Branded Query Experiment Results
 
-| # | Query Tested | Surface | Qryptex (`qryptex.in`) Appears? | Cited URL | Competitors / Entities Appearing | Notes & Accuracy |
+| # | Query | Platform | Qryptex (`qryptex.in`) Cited? | Cited URLs Returned | Competing / Confused Entities | Accuracy & Assessment |
 | :-: | :--- | :--- | :---: | :--- | :--- | :--- |
-| 1 | `site:qryptex.in` | Google Grounded Search | **No** (primary site) | None for `qryptex.in/` | `turfbay.qryptex.in` (TurfBay Owner), `qryptex.ai` | Primary corporate website pages not yet indexed/surfaced in tested results. |
-| 2 | `"qryptex.in" OR "Qryptex" cybersecurity "Tamil Nadu" OR "Jeganmatha" OR "contact@qryptex.in"` | Google Grounded Search | **Indirect** (TurfBay / email match only) | None for `qryptex.in/` | `qryptex.ai` | Grounding confused Qryptex (`qryptex.in`) with `qryptex.ai` (QryptoScan/CAMP/PKI). |
-| 3 | `"Best cybersecurity companies in India" Qryptex` | Google Grounded Search | **No** | None | Seqrite, Quick Heal, Qualysec, StrongBox IT, CyRAACS, QryptShield, `qryptex.ai` | Explicitly disclaimed Qryptex as possibly referring to `qryptex.ai`. |
-| 4 | `"Web application penetration testing companies in India"` | Google Grounded Search | **No** | None | SISA, SecureLayer7, CyberNX, ShieldByte Infosec, Kratikal, Payatu, ISECURION, Astra Security, Indusface | CERT-In empanelment and PTaaS platforms dominate citations. |
-| 5 | `"AI automation companies in India" "Enterprise AI agent development companies"` | Google Grounded Search | **No** | None | TCS, Infosys, HCLTech, Wipro, Fractal, Quantiphi, Levarus, Trigma, Quytech, LeewayHertz, Simform | Established service directories, Clutch/GoodFirms lists, and case-study-rich vendors dominate. |
-| 6 | `"Linux server hardening services in India" "Post-quantum cryptography research companies"` | Google Grounded Search | **No** | None | SecureLayer7, Wattlecorp, QNu Labs, QryptShield, JISA Softech, Nexapp Technologies | National Quantum Mission + IIT-backed startups and CIS/DISA-STIG specialists cited. |
-| 7 | `cybersecurity startups in Tamil Nadu post-quantum cryptography startups India QNu Labs` | Google Grounded Search | **No** | None | QNu Labs (IITMRP roots), Intrust Innovation Labs (Chennai/IITM), SETS (Chennai) | Regional Chennai/IITM Research Park ecosystem dominates authority signals. |
+| B1 | `"https://qryptex.in" OR "Security First. Innovation Always." Qryptex` | Google Grounded Search | **Indirect (GitHub only)** | `github.com/sureshKrishna05/Qryptex-V2` | None | Accurately summarized Qryptex services from GitHub README/code, not from `qryptex.in`. |
+| B2 | `"Qryptex" India` | Google Grounded Search | **Indirect (`turfbay.qryptex.in`)** | Google Play listing for TurfBay | `qryptex.ai` | Mixed `qryptex.in` (TurfBay) with `qryptex.ai` (PQC). |
+| B3 | `"Qryptex cybersecurity"` | Google Grounded Search | **No** | None for `qryptex.in` | `qryptex.ai` (7 sources), `qryptek.com` | **100% captured by `qryptex.ai`.** |
+| B4 | `"Qryptex software engineering"` | Google Grounded Search | **No** | None for `qryptex.in` | `qryptex.ai`, `qryptek.com` | **100% captured by `qryptex.ai` & `qryptek.com`.** |
+| B5 | `"Qryptex cybersecurity" "Qryptex India" "Qryptex AI" "Qryptex software engineering"` | Google Grounded Search | **No** | None for `qryptex.in` | `qryptex.ai`, `qryptek.com` | `qryptex.in` absent. |
+| B6 | `"qryptex.in" -turfbay` | Google Grounded Search | **Indirect (TurfBay Play Store)** | Google Play listing | None | Even with `-turfbay` in query, `contact@qryptex.in` linked back to TurfBay; corporate site absent. |
+| B7 | `"linkedin.com/company/qryptex-in" OR "instagram.com/qryptex.in" OR "sureshKrishna05" Qryptex` | Google Grounded Search | **Indirect (GitHub / AWS refs)** | `github.com`, `aws.com` | `qryptex.ai` | Identified Suresh Krishna R (`sureshKrishna05`) & PQC focus, but still linked `qryptex.ai`. |
 
 ---
 
-## 3. Untested Platforms & Required Account Setup
+## 2. Commercial Query Experiment Results
 
-| Platform / Analytics Tool | Status | How to Test & Monitor |
-| :--- | :---: | :--- |
-| **Google Search Console (Search + AI Overview/AI Mode)** | **REQUIRES ACCESS** | Verify `sc-domain:qryptex.in` via DNS TXT on domain registrar; submit `https://qryptex.in/sitemap-index.xml`; monitor Performance & Index Coverage. |
-| **Bing Webmaster Tools (AI Performance Report)** | **REQUIRES ACCESS** | Verify `qryptex.in` (can import from GSC), generate IndexNow API key at `/<key>.txt`, and track *Total Citations*, *Average Cited Pages*, and *Grounding Queries* for Microsoft Copilot. |
-| **ChatGPT Search / Perplexity / Google AI Mode** | **NOT TESTED** | Run monthly 10–15 prompt tracking across problem-aware, solution-aware, and brand queries (`"Qryptex cybersecurity"`, `"Qryptex post-quantum cryptography"`). |
-| **GA4 / Microsoft Clarity (AI Referral Tracking)** | **REQUIRES ACCESS** | Configure referral channel grouping for `chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com`, and `gemini.google.com` once analytics is connected. |
+| # | Query | Platform | Qryptex Cited? | Top Competitors / Cited Sources | Observation |
+| :-: | :--- | :--- | :---: | :--- | :--- |
+| C1 | `"Cybersecurity companies in India" "Web application security assessment companies"` | Google Grounded Search | **No** | Astra Security, SecureLayer7, Tranquility (TCSA), Kratikal, AppSecure India, ICSS, Xiarch, CyberNX | CERT-In empanelment, OSCP/OWASP focus, and VAPT landing pages win. |
+| C2 | `"Web application penetration testing companies in India"` | Google Grounded Search | **No** | SISA, SecureLayer7, CyberNX, ShieldByte Infosec, Kratikal, Payatu, ISECURION, Astra, Indusface | Dedicated manual vs. automated pentesting breakdowns win. |
+| C3 | `"AI automation companies in India" "Enterprise AI agent development companies"` | Google Grounded Search | **No** | TCS, Infosys, HCLTech, Wipro, Fractal, Quantiphi, Levarus, Trigma, Quytech, LeewayHertz, Simform | Enterprise agentic case studies and directory consensus win. |
+| C4 | `"Infrastructure security hardening" India "Cybersecurity startups in Tamil Nadu"` | Google Grounded Search | **No** | COSGrid Networks, CodeSecure Solutions, SecurSi, Einshield, SNS, Vaeto, Pinus Software | Tamil Nadu startup ecosystems (`tamilnadustartupmap.com`, `startupblink.com`, Chennai hubs) dominate. |
+| C5 | `"Linux server hardening services in India" "Post-quantum cryptography research companies"` | Google Grounded Search | **No** | SecureLayer7, Wattlecorp, QNu Labs, QryptShield, JISA Softech, Nexapp Technologies | NQM alignment, NIST FIPS 203/204 technical details, and CIS/STIG guides win. |
+| C6 | `cybersecurity startups in Tamil Nadu post-quantum cryptography startups India QNu Labs` | Google Grounded Search | **No** | QNu Labs, Intrust Innovation Labs, SETS (Chennai) | IITM Research Park / iTNT Hub / SETS citations dominate. |
+| C7 | `site:bing.com "qryptex.in" OR "qryptex.in" bing indexed` | Google Grounded Search | **No** | None | No Bing index evidence found. |
 
 ---
 
-## 4. Key Diagnosis
+## 3. Untested External Platforms (Manual Testing Required Post-Deploy)
 
-Qryptex's current invisibility in commercial and AI search queries is **not** a Lighthouse technical failure—it is an **indexation, entity disambiguation, and third-party authority gap**:
-1. `https://qryptex.in/` pages were not yet appearing in `site:qryptex.in` (whereas `turfbay.qryptex.in` was).
-2. `qryptex.ai` occupies the `"Qryptex + post-quantum cryptography"` semantic neighborhood across third-party sources.
-3. No regional (`India`, `Tamil Nadu`) signals, case studies, technical articles, or third-party citations connect `qryptex.in` to the 7 target commercial queries.
+* **ChatGPT Search (`chatgpt.com`):** NOT TESTED (requires interactive UI/session).
+* **Perplexity (`perplexity.ai`):** NOT TESTED (requires interactive UI/API).
+* **Microsoft Copilot / Bing AI Performance:** BLOCKED (requires Bing Webmaster Tools verification).
+* **Google Search Console AI Overview / AI Mode Reporting:** BLOCKED (requires GSC domain verification).
