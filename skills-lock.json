@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "ai-seo": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "b7e123912c0dfd0b2b6b5fd7a2e862f161eeca7152c2764cb307eb82b1750e30",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "astro": {
+      "commit": "cb4839f3794189ebf35c55d3ba5d3876dff7acf0",
+      "computedHash": "125dee2aaf517f986de72356842011af0b1641a13bf8c71f226dee2e41c38fe6",
+      "skillPath": "skills/astro/SKILL.md",
+      "source": "astrolicious/agent-skills",
+      "sourceType": "github"
+    },
+    "seo": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "fa30e94756c5c40663f4527e8220a985393abbe3a6256e43d02589948027467e",
+      "skillPath": "skills/seo/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    },
+    "seo-aeo-best-practices": {
+      "commit": "8894f923327905f01eea9ff4dab0c04dcfc17783",
+      "computedHash": "3dd0a23b819eb148b81ebc609dfe0827491018591afc0c35dc0401013300b5a1",
+      "skillPath": "skills/seo-aeo-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "web-quality-audit": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "fed16ecc3591b557381b15f4c1659b5536f064cecea851799c2dad4668b325b4",
+      "skillPath": "skills/web-quality-audit/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

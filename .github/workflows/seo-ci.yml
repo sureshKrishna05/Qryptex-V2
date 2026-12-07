@@ -1,0 +1,37 @@
+name: SEO & Build Validation
+
+on:
+  push:
+    branches: [main, develop, feat/qryptex-advanced-seo]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  seo-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript & Astro type check
+        run: pnpm run typecheck
+
+      - name: Production build
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: pnpm run build
+
+      - name: Run automated SEO audit
+        run: pnpm run test:seo

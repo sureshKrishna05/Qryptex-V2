@@ -9,7 +9,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "typecheck": "astro sync && tsc --noEmit",
+    "test:seo": "node scripts/seo-audit.mjs",
+    "check:seo": "pnpm run build && pnpm run test:seo"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
