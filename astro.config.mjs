@@ -5,14 +5,26 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://qryptex.in",
+  trailingSlash: "never",
 
-  // REMOVE the 'output' line entirely. 
-  // It defaults to 'static', which is exactly what you want for speed.
-
+  // Static output with Vercel adapter for speed and clean serverless API support
   adapter: vercel({ imageService: true }),
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) =>
+        !page.includes("/errors/") &&
+        !page.includes("/api/"),
+      serialize(item) {
+        // Ensure canonical root '/' and non-trailing-slash subpages matching vercel.json
+        if (item.url === "https://qryptex.in") {
+          item.url = "https://qryptex.in/";
+        } else if (item.url !== "https://qryptex.in/" && item.url.endsWith("/")) {
+          item.url = item.url.slice(0, -1);
+        }
+        return item;
+      },
+    }),
   ],
 
   vite: {
@@ -21,9 +33,8 @@ export default defineConfig({
     ],
   },
 
-  // This is still highly recommended for that "instant" feel
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'hover'
-  }
+    defaultStrategy: "hover",
+  },
 });
