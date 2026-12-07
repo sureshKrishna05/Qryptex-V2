@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 
 const ROOT_DIR = process.cwd();
@@ -114,12 +115,28 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-// 2. Verify robots.txt, llms.txt, manifest, icons, OG image
+// 2. Verify vercel.json & robots.txt, llms.txt, manifest, icons, OG image
+const vercelJsonPath = path.join(ROOT_DIR, "vercel.json");
+assert(fs.existsSync(vercelJsonPath), "vercel.json", "vercel.json is missing");
+if (fs.existsSync(vercelJsonPath)) {
+  try {
+    const vcfg = JSON.parse(fs.readFileSync(vercelJsonPath, "utf8"));
+    assert(vcfg.trailingSlash === false, "vercel.json", "Expected trailingSlash: false");
+    assert(vcfg.cleanUrls === true, "vercel.json", "Expected cleanUrls: true");
+  } catch (err) {
+    fail("vercel.json", `Invalid JSON in vercel.json: ${err.message}`);
+  }
+}
+
 const robotsPath = path.join(DIST_DIR, "robots.txt");
 assert(fs.existsSync(robotsPath), "robots.txt", "robots.txt is missing in dist/client");
 if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, "utf8");
+  assert(robots.startsWith("\n"), "robots.txt", "robots.txt should start with a newline to prevent edge-proxy concatenation");
+  assert(robots.endsWith("\n"), "robots.txt", "robots.txt should end with a newline");
   assert(robots.includes("User-agent: *"), "robots.txt", "Missing User-agent: *");
+  assert(robots.includes("User-agent: Googlebot"), "robots.txt", "Missing explicit User-agent: Googlebot");
+  assert(robots.includes("User-agent: Bingbot"), "robots.txt", "Missing explicit User-agent: Bingbot");
   assert(robots.includes("Allow: /"), "robots.txt", "Missing Allow: /");
   assert(robots.includes("Disallow: /api/"), "robots.txt", "Missing Disallow: /api/");
   assert(
@@ -134,6 +151,7 @@ assert(fs.existsSync(path.join(DIST_DIR, "llms.txt")), "llms.txt", "llms.txt is 
 assert(fs.existsSync(path.join(DIST_DIR, "og-image.png")), "assets", "og-image.png is missing");
 assert(fs.existsSync(path.join(DIST_DIR, "favicon-32x32.png")), "assets", "favicon-32x32.png is missing");
 assert(fs.existsSync(path.join(DIST_DIR, "apple-touch-icon.png")), "assets", "apple-touch-icon.png is missing");
+assert(fs.existsSync(path.join(DIST_DIR, ".well-known", "security.txt")), "assets", ".well-known/security.txt is missing");
 
 const manifestPath = path.join(DIST_DIR, "site.webmanifest");
 assert(fs.existsSync(manifestPath), "manifest", "site.webmanifest is missing");
@@ -154,6 +172,10 @@ const sitemapIndexPath = path.join(DIST_DIR, "sitemap-index.xml");
 const sitemap0Path = path.join(DIST_DIR, "sitemap-0.xml");
 assert(fs.existsSync(sitemapIndexPath), "sitemap", "sitemap-index.xml is missing");
 assert(fs.existsSync(sitemap0Path), "sitemap", "sitemap-0.xml is missing");
+if (fs.existsSync(sitemapIndexPath)) {
+  const idxXml = fs.readFileSync(sitemapIndexPath, "utf8");
+  assert(idxXml.includes(`${SITE_ORIGIN}/sitemap-0.xml`), "sitemap", "sitemap-index.xml must reference sitemap-0.xml");
+}
 
 const sitemapUrls = new Set();
 if (fs.existsSync(sitemap0Path)) {
@@ -184,10 +206,8 @@ for (const { route, file } of pages) {
   const html = fs.readFileSync(file, "utf8");
   const isErrorRoute = route.startsWith("/errors/");
 
-  // HTML lang
   assert(/<html\b[^>]*\blang=["']en["']/i.test(html), route, 'Missing lang="en" on <html>');
 
-  // Title checks
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const title = titleMatch ? decodeHtml(titleMatch[1].trim()) : "";
   assert(title.length > 0, route, "Missing <title>");
@@ -199,7 +219,6 @@ for (const { route, file } of pages) {
     seenTitles.set(title, route);
   }
 
-  // Meta description
   const desc = getMeta(html, "name", "description") ?? "";
   assert(desc.length > 0, route, "Missing meta description");
   if (!isErrorRoute) {
@@ -211,7 +230,6 @@ for (const { route, file } of pages) {
     seenDescriptions.set(desc, route);
   }
 
-  // Robots & Canonical
   const robots = getMeta(html, "name", "robots") ?? "";
   const canonical = getLink(html, "canonical");
   const expectedCanonical = route === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route}`;
@@ -219,7 +237,7 @@ for (const { route, file } of pages) {
   if (isErrorRoute) {
     assert(robots.includes("noindex") && robots.includes("nofollow"), route, `Error route must be noindex, nofollow (got "${robots}")`);
     assert(canonical === null, route, `noindex error route should not emit rel="canonical" (got ${canonical})`);
-    assert(!sitemapUrls.has(expectedCanonical), route, `Error route must not appear in sitemap`);
+    assert(!sitemapUrls.has(expectedCanonical), route, "Error route must not appear in sitemap");
   } else {
     assert(robots.includes("index") && robots.includes("follow") && !robots.includes("noindex"), route, `Indexable route blocked by robots: "${robots}"`);
     assert(canonical === expectedCanonical, route, `Canonical mismatch: expected ${expectedCanonical}, got ${canonical}`);
@@ -233,7 +251,6 @@ for (const { route, file } of pages) {
     }
   }
 
-  // Open Graph & Twitter
   const ogTitle = getMeta(html, "property", "og:title");
   const ogDesc = getMeta(html, "property", "og:description");
   const ogImage = getMeta(html, "property", "og:image");
@@ -247,12 +264,11 @@ for (const { route, file } of pages) {
   assert(Boolean(ogImage) && ogImage.startsWith("https://"), route, `og:image must be absolute HTTPS URL (got ${ogImage})`);
   assert(Boolean(ogWidth) && Boolean(ogHeight), route, "Missing og:image:width or og:image:height");
   assert(twCard === "summary_large_image", route, `Unexpected twitter:card (${twCard})`);
-  assert(Boolean(twImage) && twImage.startsWith("https://"), route, `twitter:image must be absolute HTTPS URL`);
+  assert(Boolean(twImage) && twImage.startsWith("https://"), route, "twitter:image must be absolute HTTPS URL");
   if (ogImage) {
     assert(resolveDistAsset(ogImage), route, `og:image target missing in dist/client: ${ogImage}`);
   }
 
-  // Headings
   const headings = extractHeadings(html);
   const h1s = headings.filter((h) => h.level === 1);
   assert(h1s.length === 1, route, `Expected exactly 1 <h1>, found ${h1s.length}`);
@@ -265,7 +281,6 @@ for (const { route, file } of pages) {
     }
   }
 
-  // Images
   const imgTags = html.match(/<img\b[^>]*>/gi) ?? [];
   for (const imgTag of imgTags) {
     const src = getAttr(imgTag, "src") ?? "";
@@ -279,7 +294,6 @@ for (const { route, file } of pages) {
     }
   }
 
-  // Internal Links
   const anchorTags = html.match(/<a\b[^>]*>/gi) ?? [];
   for (const aTag of anchorTags) {
     const href = getAttr(aTag, "href");
@@ -289,7 +303,6 @@ for (const { route, file } of pages) {
     assert(resolveDistAsset(href), route, `Broken internal link: ${href}`);
   }
 
-  // JSON-LD Structured Data
   const schemas = extractJsonLd(html, route);
   if (!isErrorRoute) {
     assert(schemas.length === 1, route, `Expected 1 unified JSON-LD @graph script, found ${schemas.length}`);
@@ -297,6 +310,8 @@ for (const { route, file } of pages) {
     assert(rootSchema?.["@context"] === "https://schema.org", route, "JSON-LD @context must be https://schema.org");
     const graph = Array.isArray(rootSchema?.["@graph"]) ? rootSchema["@graph"] : [];
     const types = new Set(graph.map((n) => n["@type"]));
+    const ids = graph.map((n) => n["@id"]).filter(Boolean);
+    assert(new Set(ids).size === ids.length, route, "Duplicate @id detected inside JSON-LD @graph");
     assert(types.has("Organization"), route, "JSON-LD @graph missing Organization");
     if (route === "/") {
       assert(types.has("WebSite"), route, "Homepage JSON-LD missing WebSite");
@@ -310,7 +325,6 @@ for (const { route, file } of pages) {
       assert(types.has("BreadcrumbList"), route, `${route} missing BreadcrumbList schema`);
     }
 
-    // Verify no relative /_astro/ URLs inside JSON-LD
     const serialized = JSON.stringify(rootSchema);
     assert(!serialized.includes('"/_astro/'), route, "JSON-LD contains relative /_astro/ URL");
   } else {
@@ -318,7 +332,62 @@ for (const { route, file } of pages) {
   }
 }
 
-console.log(`SEO Audit scanned ${pages.length} routes and ${sitemapUrls.size} sitemap URLs.`);
+// 5. Ephemeral local HTTP verification across routes & assets
+const server = http.createServer((req, res) => {
+  const urlPath = (req.url || "/").split("?")[0];
+  if (urlPath !== "/" && urlPath.endsWith("/")) {
+    res.writeHead(308, { Location: urlPath.replace(/\/+$/, "") });
+    res.end();
+    return;
+  }
+  const direct = path.join(DIST_DIR, urlPath);
+  if (fs.existsSync(direct) && fs.statSync(direct).isFile()) {
+    res.writeHead(200);
+    fs.createReadStream(direct).pipe(res);
+    return;
+  }
+  const idx = path.join(DIST_DIR, urlPath, "index.html");
+  if (fs.existsSync(idx) && fs.statSync(idx).isFile()) {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    fs.createReadStream(idx).pipe(res);
+    return;
+  }
+  res.writeHead(404);
+  res.end("Not Found");
+});
+
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+try {
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const httpTargets = [
+    ...pages.map((p) => p.route),
+    "/robots.txt",
+    "/sitemap-index.xml",
+    "/sitemap-0.xml",
+    "/llms.txt",
+    "/og-image.png",
+    "/site.webmanifest",
+    "/favicon-32x32.png",
+    "/apple-touch-icon.png",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/.well-known/security.txt",
+  ];
+  for (const target of httpTargets) {
+    const res = await fetch(`${base}${target}`, { redirect: "manual" });
+    assert(res.status === 200, `http:${target}`, `Expected HTTP 200, got ${res.status}`);
+  }
+  const slashRes = await fetch(`${base}/about/`, { redirect: "manual" });
+  assert(slashRes.status === 308 && slashRes.headers.get("location") === "/about", "http:/about/", `Expected 308 -> /about, got ${slashRes.status}`);
+
+  const missingRes = await fetch(`${base}/nonexistent-seo-check`, { redirect: "manual" });
+  assert(missingRes.status === 404, "http:404", `Expected HTTP 404 for unknown route, got ${missingRes.status}`);
+} finally {
+  server.close();
+}
+
+console.log(`SEO Audit scanned ${pages.length} routes, ${sitemapUrls.size} sitemap URLs, and verified HTTP serving.`);
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);
   for (const w of warnings) console.log(`  WARN  ${w}`);

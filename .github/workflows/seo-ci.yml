@@ -2,7 +2,11 @@ name: SEO & Build Validation
 
 on:
   push:
-    branches: [main, develop, feat/qryptex-advanced-seo]
+    branches:
+      - main
+      - develop
+      - feat/qryptex-advanced-seo
+      - feat/qryptex-search-visibility-recovery
   pull_request:
     branches: [main, develop]
 
@@ -33,5 +37,5 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: "1"
         run: pnpm run build
 
-      - name: Run automated SEO audit
+      - name: Run automated SEO & HTTP audit
         run: pnpm run test:seo

@@ -39,6 +39,7 @@ export function buildOrganizationNode(siteUrl: string, imageUrl: string) {
   return {
     "@type": "Organization",
     "@id": orgId,
+    identifier: siteUrl,
     name: siteConfig.name,
     url: siteUrl,
     slogan: siteConfig.tagline,
@@ -63,6 +64,7 @@ export function buildOrganizationNode(siteUrl: string, imageUrl: string) {
         "@type": "ContactPoint",
         telephone: siteConfig.telephone,
         email: siteConfig.email,
+        url: `${siteUrl}/contact`,
         contactType: "customer support",
         availableLanguage: ["English"],
         areaServed: siteConfig.areaServed,

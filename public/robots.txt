@@ -1,8 +1,19 @@
+
+# Qryptex Crawler & Sitemap Directives
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# Search discovery & user-triggered retrieval bots
+# Conventional search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# Search discovery & user-triggered AI retrieval bots
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
