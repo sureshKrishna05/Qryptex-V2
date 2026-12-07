@@ -4,14 +4,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
 import { Image } from "astro:assets";
 
-// Make sure you place your image at src/assets/events/jeganmatha-main.jpg
-import jeganmathaImg from "../assets/events/jeganmatha-main.jpg";
-
 const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/events/gallery/*.{jpeg,jpg,png}', { eager: true });
 const galleryImages = Object.values(galleryFiles).map(file => file.default);
 ---
 
-<BaseLayout title="Events & Gallery | Qryptex" description="View glimpses from our past technical workshops and book a technical training session for your institution.">
+<BaseLayout
+  title="Events & Technical Workshops"
+  description="Explore highlights from Qryptex technical cybersecurity workshops, including our Jeganmatha School session, and request a custom training workshop."
+  keywords="Qryptex Events, Cybersecurity Workshops, Technical Training, Jeganmatha School Workshop, Enterprise Security Seminars"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Events", path: "/events" },
+  ]}
+>
 
 
   {/* EVENT GALLERY */}
@@ -19,9 +25,9 @@ const galleryImages = Object.values(galleryFiles).map(file => file.default);
     <section class="section-light pt-32 pb-20 bg-[var(--color-surface)] border-y border-[var(--color-border)]">
       <Container>
         <div class="mb-12 text-center max-w-2xl mx-auto">
-          <h3 class="text-3xl font-bold text-[var(--color-text)] md:text-4xl">
+          <h1 class="text-3xl font-bold text-[var(--color-text)] md:text-4xl">
             Event Gallery
-          </h3>
+          </h1>
           <p class="mt-4 text-lg text-[var(--color-text-muted)]">
             Relive the best moments from our Jeganmatha School workshop.
           </p>
@@ -32,10 +38,12 @@ const galleryImages = Object.values(galleryFiles).map(file => file.default);
             <div class="group relative break-inside-avoid overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] shadow-sm hover:shadow-xl transition-all duration-300">
               <Image 
                 src={img} 
-                alt={`Qryptex Event Highlight ${index + 1}`} 
+                alt={`Qryptex technical workshop highlight at Jeganmatha School — photo ${index + 1}`} 
                 width={600} 
                 format="webp"
                 quality={80}
+                loading={index < 2 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
                 class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none"></div>

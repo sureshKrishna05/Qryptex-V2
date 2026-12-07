@@ -2,22 +2,49 @@
 import BaseLayout from "./BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
 import Button from "../components/ui/Button.astro";
+import type { BreadcrumbItem, ServiceSchemaInput } from "../lib/seo/schema";
 
 interface Props {
   title: string;
   description: string;
   badge: string;
+  keywords?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  service?: ServiceSchemaInput;
 }
 
 const {
   title,
   description,
   badge,
+  keywords,
+  breadcrumbs,
+  service,
 } = Astro.props;
+
+const normalizedPath =
+  Astro.url.pathname === "/"
+    ? "/"
+    : Astro.url.pathname.replace(/\/+$/, "");
+
+const resolvedBreadcrumbs: readonly BreadcrumbItem[] = breadcrumbs ?? [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/#services" },
+  { name: title, path: normalizedPath },
+];
+
+const resolvedService: ServiceSchemaInput = service ?? {
+  name: title,
+  serviceType: badge,
+  description,
+};
 ---
 <BaseLayout
   title={title}
   description={description}
+  keywords={keywords}
+  breadcrumbs={resolvedBreadcrumbs}
+  service={resolvedService}
 >
   <section class="section-dark py-32">
     <Container>

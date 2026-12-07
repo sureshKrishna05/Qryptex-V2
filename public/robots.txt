@@ -1,5 +1,37 @@
+
+# Qryptex Crawler & Sitemap Directives
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Point Google directly to the Astro-generated sitemap
+# Conventional search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# Search discovery & user-triggered AI retrieval bots
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
 Sitemap: https://qryptex.in/sitemap-index.xml

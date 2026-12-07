@@ -1,0 +1,22 @@
+# Qryptex
+
+> Security-first technology services and deep-tech cybersecurity company focused on enterprise cybersecurity, post-quantum cryptography (PQC), quantum technologies, AI solutions, and scalable custom software engineering.
+
+- Website: https://qryptex.in
+- Contact: contact@qryptex.in
+- Phone: +91-7598576406
+
+## Core Pages
+
+- [Home](https://qryptex.in): Overview of Qryptex capabilities, 5-step security methodology, and FAQ.
+- [About Qryptex](https://qryptex.in/about): Company mission, deep-tech focus on cybersecurity, post-quantum cryptography (PQC), and quantum computing, and engineering principles.
+- [Events & Workshops](https://qryptex.in/events): Technical workshops and training sessions.
+- [Contact](https://qryptex.in/contact): Consultation and project inquiry form.
+- [Terms & Policies](https://qryptex.in/terms): Terms of service, privacy policy, and cookie policy.
+
+## Services
+
+- [Cybersecurity Services](https://qryptex.in/services/cybersecurity): Application security, DevSecOps, cloud security posture management, penetration testing, red teaming, and Zero Trust architecture.
+- [AI Solutions](https://qryptex.in/services/ai-solutions): Enterprise RAG and private knowledge systems, autonomous agents, document intelligence, and predictive analytics.
+- [Software Engineering](https://qryptex.in/services/software-engineering): Full-stack web applications, enterprise platforms, cloud-native architecture, REST/GraphQL APIs, and legacy modernization.
+- [Custom Technology Solutions](https://qryptex.in/services/custom-technology-solutions): Bespoke internal business platforms, workflow automation, executive dashboards, customer/partner portals, and data/BI pipelines.

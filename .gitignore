@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 .vercel
 .env*
+
+# local agent skills
+.agents/skills/
+skills-lock.json
