@@ -98,9 +98,16 @@ function extractJsonLd(html, route) {
 }
 
 function resolveDistAsset(urlOrPath) {
-  const pathname = urlOrPath.startsWith("http") ? new URL(urlOrPath).pathname : urlOrPath;
-  const clean = pathname.split("?")[0].split("#")[0];
-  if (clean.startsWith("/_vercel/image")) return true;
+  const parsed = urlOrPath.startsWith("http")
+    ? new URL(urlOrPath)
+    : new URL(urlOrPath, SITE_ORIGIN);
+  const clean = parsed.pathname;
+  if (clean.startsWith("/_vercel/image")) {
+    const target = parsed.searchParams.get("url");
+    if (!target) return false;
+    const targetPath = path.join(DIST_DIR, target.replace(/^\/+/, ""));
+    return fs.existsSync(targetPath) && fs.statSync(targetPath).isFile();
+  }
   const direct = path.join(DIST_DIR, clean);
   if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return true;
   const idx = path.join(DIST_DIR, clean, "index.html");
@@ -178,10 +185,12 @@ if (fs.existsSync(sitemapIndexPath)) {
 }
 
 const sitemapUrls = new Set();
+const rawSitemapLocs = [];
 if (fs.existsSync(sitemap0Path)) {
   const xml = fs.readFileSync(sitemap0Path, "utf8");
   for (const m of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
     const loc = m[1].trim();
+    rawSitemapLocs.push(loc);
     const normalizedLoc = loc === SITE_ORIGIN ? `${SITE_ORIGIN}/` : loc;
     sitemapUrls.add(normalizedLoc);
     assert(loc.startsWith(SITE_ORIGIN), "sitemap", `Non-production origin in sitemap: ${loc}`);
@@ -192,6 +201,14 @@ if (fs.existsSync(sitemap0Path)) {
     }
     assert(resolveDistAsset(normalizedLoc), "sitemap", `Sitemap URL does not resolve to built HTML: ${loc}`);
   }
+  // Regression check: root URL must appear exactly once and follow trailingSlash: "never"
+  const rootLocCount = rawSitemapLocs.filter((u) => u === SITE_ORIGIN || u === `${SITE_ORIGIN}/`).length;
+  assert(rootLocCount === 1, "sitemap", `Expected exactly 1 root URL entry in sitemap-0.xml, found ${rootLocCount}`);
+  assert(
+    rawSitemapLocs.includes(SITE_ORIGIN) && !rawSitemapLocs.includes(`${SITE_ORIGIN}/`),
+    "sitemap",
+    `Root sitemap URL should be ${SITE_ORIGIN} under trailingSlash: "never" (found: ${rawSitemapLocs.filter((u) => u.startsWith(SITE_ORIGIN)).slice(0, 2).join(", ")})`
+  );
 }
 
 // 4. Audit every built HTML route
@@ -289,8 +306,8 @@ for (const { route, file } of pages) {
     const height = getAttr(imgTag, "height");
     assert(alt !== null && alt.trim().length > 0, route, `Image missing descriptive alt text: ${src}`);
     assert(Boolean(width) && Boolean(height), route, `Image missing explicit width/height: ${src}`);
-    if (src.startsWith("/_astro/")) {
-      assert(resolveDistAsset(src), route, `Broken _astro image reference: ${src}`);
+    if (src.startsWith("/")) {
+      assert(resolveDistAsset(src), route, `Broken image reference: ${src}`);
     }
   }
 

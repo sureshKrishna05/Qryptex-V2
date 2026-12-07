@@ -11,7 +11,7 @@
 
 ### 1. COMPLETED AND VERIFIED
 * **Live Domain, DNS, TLS & Header Diagnostics:** Verified `qryptex.in` DNS (Cloudflare), apex TLS validity, `https://www.qryptex.in/` `HTTP 526` root cause, live `robots.txt` Cloudflare Managed Content behavior, and stale live `main` deployment (`464251a`).
-* **Repository SEO & Accessibility Hardening:** Edge-safe `robots.txt`, `Organization.identifier` + `ContactPoint.url`, `Navbar.astro` `label-content-name-mismatch` fix, `scripts/seo-audit.mjs` HTTP + JSON-LD `@id` checks, and `pnpm@10` CI workflow pin.
+* **Repository SEO & Accessibility Hardening:** Conditional `og:image:type`/`width`/`height` + JSON-LD `<` escaping in `SEO.astro`, edge-safe `robots.txt`, `Organization.identifier` + `ContactPoint.url`, `Navbar.astro` `label-content-name-mismatch` fix, `scripts/seo-audit.mjs` HTTP + root sitemap + `_vercel/image` asset target checks, `pnpm@10` + `permissions: contents: read` CI workflow, and `.gitignore` exclusion for local `.agents/skills/` and `skills-lock.json`.
 * **Branch Push & Remote Validation:** Pushed `feat/qryptex-search-visibility-recovery` (`fa824e6`), verified GitHub Actions `SEO & Build Validation` (`runs/47861226795` -> `success`), and confirmed Vercel Preview build (`8353262215` -> `success`).
 * **Local QA Gates:** `pnpm run typecheck`, `pnpm run build`, `pnpm run test:seo` (`12` routes, `9` sitemap URLs, `0` warnings/failures), Playwright Chromium crawl (`12/12` routes), and Lighthouse Mobile/Desktop runs (`SEO 100/100`).
 * **Documentation Suite:** All technical, indexing, brand entity, GEO/AEO, AI visibility, competitor, backlink, deployment, and external action reports completed under `docs/seo/`.

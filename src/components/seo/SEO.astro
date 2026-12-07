@@ -13,6 +13,9 @@ export interface Props {
   description?: string;
   image?: string;
   imageAlt?: string;
+  imageType?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: "website" | "article";
   noindex?: boolean;
   keywords?: string;
@@ -28,6 +31,9 @@ const {
   description = siteConfig.description,
   image = siteConfig.defaultImage,
   imageAlt,
+  imageType,
+  imageWidth,
+  imageHeight,
   type = "website",
   noindex = false,
   keywords = siteConfig.defaultKeywords,
@@ -56,6 +62,26 @@ const canonicalURL = new URL(normalizedPath, siteOrigin).href;
 const socialImageURL = new URL(image, siteOrigin).href;
 const resolvedImageAlt =
   imageAlt ?? `${baseTitle} — ${siteConfig.name} (${siteConfig.tagline})`;
+
+const isDefaultImage = image === siteConfig.defaultImage;
+
+const resolvedImageType =
+  imageType ??
+  (isDefaultImage
+    ? "image/png"
+    : /\.png(?:$|\?)/i.test(image)
+      ? "image/png"
+      : /\.jpe?g(?:$|\?)/i.test(image)
+        ? "image/jpeg"
+        : /\.webp(?:$|\?)/i.test(image)
+          ? "image/webp"
+          : undefined);
+
+const resolvedImageWidth =
+  imageWidth ?? (isDefaultImage ? siteConfig.defaultImageWidth : undefined);
+
+const resolvedImageHeight =
+  imageHeight ?? (isDefaultImage ? siteConfig.defaultImageHeight : undefined);
 
 const robotsContent = noindex
   ? "noindex, nofollow"
@@ -200,20 +226,32 @@ const schemaGraph = noindex
   content={socialImageURL}
 />
 
-<meta
-  property="og:image:type"
-  content="image/png"
-/>
+{
+  resolvedImageType && (
+    <meta
+      property="og:image:type"
+      content={resolvedImageType}
+    />
+  )
+}
 
-<meta
-  property="og:image:width"
-  content={String(siteConfig.defaultImageWidth)}
-/>
+{
+  resolvedImageWidth && (
+    <meta
+      property="og:image:width"
+      content={String(resolvedImageWidth)}
+    />
+  )
+}
 
-<meta
-  property="og:image:height"
-  content={String(siteConfig.defaultImageHeight)}
-/>
+{
+  resolvedImageHeight && (
+    <meta
+      property="og:image:height"
+      content={String(resolvedImageHeight)}
+    />
+  )
+}
 
 <meta
   property="og:image:alt"
@@ -261,7 +299,7 @@ const schemaGraph = noindex
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify(schemaGraph)}
+      set:html={JSON.stringify(schemaGraph).replace(/</g, "\\u003c")}
     />
   )
 }

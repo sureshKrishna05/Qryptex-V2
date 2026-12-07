@@ -20,7 +20,7 @@
 ### C. Metadata Engine & Unified JSON-LD `@graph`
 * **`src/data/site.ts`:** Centralized `email`, `telephone`, `foundingDate`, `areaServed`, `defaultImage`, `logoPath`, `defaultKeywords`, `sameAs`, and `knowsAbout`.
 * **`src/lib/seo/schema.ts`:** Implemented reusable Schema.org `@graph` builders for `Organization` (`#organization` with `identifier`, absolute `ImageObject` `logo`, `contactPoint`, `knowsAbout`, `sameAs`), `WebSite` (`#website`), `WebPage` / `AboutPage` / `ContactPage` / `CollectionPage`, `BreadcrumbList`, `Service` + `OfferCatalog`, and `FAQPage` (from `src/data/faq.ts`).
-* **`src/components/seo/SEO.astro`, `BaseLayout.astro`, `ServiceLayout.astro`:** Normalized page titles (eliminating duplicate `| Qryptex | Qryptex`), normalized non-trailing-slash canonicals, suppressed canonicals & JSON-LD on `noindex` error pages, and wired page-specific metadata & schema props across all 12 routes.
+* **`src/components/seo/SEO.astro`, `BaseLayout.astro`, `ServiceLayout.astro`:** Normalized page titles (eliminating duplicate `| Qryptex | Qryptex`), normalized non-trailing-slash canonicals, suppressed canonicals & JSON-LD on `noindex` error pages, made `og:image:type`/`width`/`height` conditional on the resolved image, escaped `<` in inline JSON-LD, and wired page-specific metadata & schema props across all 12 routes.
 
 ### D. Semantic Headings, Accessibility & Image SEO (Zero Visual Change)
 * **`src/pages/events.astro`:** Promoted `Event Gallery` from `<h3>` to `<h1>` (preserving identical classes), removed unused `jeganmathaImg` import, added descriptive gallery `alt` text, and added eager/`fetchpriority="high"` loading on leading gallery photos.
@@ -29,8 +29,8 @@
 * **`src/sections/home/Hero.astro`:** Added `format="webp"` and `quality={85}` on `Shield.png`.
 
 ### E. Automated Validation & CI
-* **`scripts/seo-audit.mjs` & `package.json`:** Added `typecheck`, `test:seo`, and `check:seo` validating `vercel.json`, `robots.txt` edge newline safety, `sitemap-index.xml`/`sitemap-0.xml`, `llms.txt`, `site.webmanifest`, icons, OG assets, metadata uniqueness, canonicals, heading hierarchy, image attributes, internal links, JSON-LD `@graph` & `@id` uniqueness, plus an ephemeral local HTTP check across all routes and `308`/`404` responses.
-* **`.github/workflows/seo-ci.yml`:** Runs `pnpm install --frozen-lockfile`, `pnpm run typecheck`, `pnpm run build`, and `pnpm run test:seo`.
+* **`scripts/seo-audit.mjs` & `package.json`:** Added `typecheck`, `test:seo`, and `check:seo` validating `vercel.json`, `robots.txt` edge newline safety, `sitemap-index.xml`/`sitemap-0.xml` (including root URL non-duplication regression), `llms.txt`, `site.webmanifest`, icons, OG assets, metadata uniqueness, canonicals, heading hierarchy, image attributes (`/_vercel/image?url=...` target existence), internal links, JSON-LD `@graph` & `@id` uniqueness, plus an ephemeral local HTTP check across all routes and `308`/`404` responses.
+* **`.github/workflows/seo-ci.yml`:** Runs with explicit `permissions: contents: read`, pinned `pnpm` v10, `pnpm install --frozen-lockfile`, `pnpm run typecheck`, `pnpm run build`, and `pnpm run test:seo`.
 
 ---
 

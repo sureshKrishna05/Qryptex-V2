@@ -16,10 +16,9 @@ export default defineConfig({
         !page.includes("/errors/") &&
         !page.includes("/api/"),
       serialize(item) {
-        // Ensure canonical root '/' and non-trailing-slash subpages matching vercel.json
-        if (item.url === "https://qryptex.in") {
-          item.url = "https://qryptex.in/";
-        } else if (item.url !== "https://qryptex.in/" && item.url.endsWith("/")) {
+        // Note: @astrojs/sitemap strips trailing slash on root automatically when trailingSlash === "never".
+        // Keep non-root URLs normalized without trailing slashes to match vercel.json.
+        if (item.url !== "https://qryptex.in/" && item.url.endsWith("/")) {
           item.url = item.url.slice(0, -1);
         }
         return item;
