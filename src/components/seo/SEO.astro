@@ -1,69 +1,80 @@
 ---
 import { siteConfig } from "../../data/site";
-import qryptexLogo from "../../assets/qryptex.jpeg";
+import type { FAQItem } from "../../data/faq";
+import {
+  buildPageSchemaGraph,
+  type BreadcrumbItem,
+  type ServiceSchemaInput,
+  type WebPageType,
+} from "../../lib/seo/schema";
 
 export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article";
+  noindex?: boolean;
+  keywords?: string;
+  pageType?: WebPageType;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  service?: ServiceSchemaInput;
+  faqs?: readonly FAQItem[];
+  includeWebSite?: boolean;
 }
 
 const {
   title = siteConfig.name,
   description = siteConfig.description,
-  image = "/og-image.jpg",
+  image = siteConfig.defaultImage,
+  imageAlt,
   type = "website",
+  noindex = false,
+  keywords = siteConfig.defaultKeywords,
+  pageType = "WebPage",
+  breadcrumbs,
+  service,
+  faqs,
+  includeWebSite = false,
 } = Astro.props;
 
+const baseTitle = title.replace(/\s*\|\s*Qryptex$/i, "").trim();
+
 const fullTitle =
-  title === siteConfig.name
+  baseTitle === siteConfig.name
     ? siteConfig.name
-    : `${title} | ${siteConfig.name}`;
+    : `${baseTitle} | ${siteConfig.name}`;
 
-const canonicalURL = new URL(
-  Astro.url.pathname,
-  Astro.site ?? siteConfig.url
-);
+const siteOrigin = (Astro.site?.toString() ?? siteConfig.url).replace(/\/+$/, "");
 
-const socialImageURL = new URL(
-  image,
-  Astro.site ?? siteConfig.url
-);
+const normalizedPath =
+  Astro.url.pathname === "/"
+    ? "/"
+    : Astro.url.pathname.replace(/\/+$/, "");
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+const canonicalURL = new URL(normalizedPath, siteOrigin).href;
+const socialImageURL = new URL(image, siteOrigin).href;
+const resolvedImageAlt =
+  imageAlt ?? `${baseTitle} — ${siteConfig.name} (${siteConfig.tagline})`;
 
-  name: siteConfig.name,
-  url: siteConfig.url,
+const robotsContent = noindex
+  ? "noindex, nofollow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
-  logo: qryptexLogo.src,
-
-  description,
-
-  image: socialImageURL.href,
-
-  email: "contact@qryptex.in",
-
-  telephone: "+91-7598576406",
-
-  foundingDate: "2026",
-
-  areaServed: "Worldwide",
-
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-7598576406",
-    contactType: "customer support",
-    availableLanguage: ["English"],
-  },
-
-  sameAs: [
-    "https://www.linkedin.com/company/qryptex-in/",
-    "https://www.instagram.com/qryptex.in/",
-  ],
-};
+const schemaGraph = noindex
+  ? null
+  : buildPageSchemaGraph({
+      siteUrl: siteOrigin,
+      canonicalUrl: canonicalURL,
+      title: fullTitle,
+      description,
+      imageUrl: socialImageURL,
+      pageType,
+      breadcrumbs,
+      service,
+      faqs,
+      includeWebSite,
+    });
 ---
 
 <meta charset="UTF-8" />
@@ -80,14 +91,18 @@ const schema = {
   content={description}
 />
 
-<meta
-  name="keywords"
-  content="Cybersecurity, AI Solutions, Software Engineering, DevSecOps, Cloud Security, Artificial Intelligence, Custom Software Development, Technology Consulting, Qryptex"
-/>
+{
+  !noindex && (
+    <meta
+      name="keywords"
+      content={keywords}
+    />
+  )
+}
 
 <meta
   name="author"
-  content="Qryptex"
+  content={siteConfig.name}
 />
 
 <meta
@@ -97,13 +112,17 @@ const schema = {
 
 <meta
   name="robots"
-  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  content={robotsContent}
 />
 
-<link
-  rel="canonical"
-  href={canonicalURL}
-/>
+{
+  !noindex && (
+    <link
+      rel="canonical"
+      href={canonicalURL}
+    />
+  )
+}
 
 <link
   rel="sitemap"
@@ -115,23 +134,28 @@ const schema = {
   href="/site.webmanifest"
 />
 
-<!-- Favicon -->
+<!-- Favicons & App Icons -->
 <link
   rel="icon"
-  type="image/jpeg"
-  href={qryptexLogo.src}
+  type="image/png"
+  sizes="32x32"
+  href="/favicon-32x32.png"
 />
 
 <link
-  rel="shortcut icon"
-  href={qryptexLogo.src}
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/icon-192.png"
 />
 
 <link
   rel="apple-touch-icon"
-  href={qryptexLogo.src}
+  sizes="180x180"
+  href="/apple-touch-icon.png"
 />
 
+<!-- Open Graph -->
 <meta
   property="og:locale"
   content="en_US"
@@ -157,10 +181,14 @@ const schema = {
   content={description}
 />
 
-<meta
-  property="og:url"
-  content={canonicalURL}
-/>
+{
+  !noindex && (
+    <meta
+      property="og:url"
+      content={canonicalURL}
+    />
+  )
+}
 
 <meta
   property="og:image"
@@ -168,10 +196,31 @@ const schema = {
 />
 
 <meta
-  property="og:image:alt"
-  content={description}
+  property="og:image:secure_url"
+  content={socialImageURL}
 />
 
+<meta
+  property="og:image:type"
+  content="image/png"
+/>
+
+<meta
+  property="og:image:width"
+  content={String(siteConfig.defaultImageWidth)}
+/>
+
+<meta
+  property="og:image:height"
+  content={String(siteConfig.defaultImageHeight)}
+/>
+
+<meta
+  property="og:image:alt"
+  content={resolvedImageAlt}
+/>
+
+<!-- Twitter / X -->
 <meta
   name="twitter:card"
   content="summary_large_image"
@@ -194,7 +243,7 @@ const schema = {
 
 <meta
   name="twitter:image:alt"
-  content={description}
+  content={resolvedImageAlt}
 />
 
 <meta
@@ -207,7 +256,12 @@ const schema = {
   content="light dark"
 />
 
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify(schema)}
-/>
+{
+  schemaGraph && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaGraph)}
+    />
+  )
+}

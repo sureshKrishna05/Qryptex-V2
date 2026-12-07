@@ -7,11 +7,15 @@ import WhyQryptex from "../sections/home/WhyQryptex.astro";
 import SecurityApproach from "../sections/home/SecurityApproach.astro";
 import FAQ from "../sections/home/FAQ.astro";
 import ContactCTA from "../sections/home/ContactCTA.astro";
+import { faqs } from "../data/faq";
 ---
 
 <BaseLayout
-  title="Enterprise Cybersecurity & Custom Software Engineering"
-  description="Qryptex delivers security-first technology solutions. We specialize in enterprise cybersecurity, scalable software engineering, and secure AI integrations."
+  title="Enterprise Cybersecurity, AI & Software Engineering"
+  description="Qryptex delivers security-first technology solutions specializing in enterprise cybersecurity, post-quantum readiness, scalable software engineering, and secure AI."
+  keywords="Enterprise Cybersecurity, Post-Quantum Cryptography, AI Solutions, Custom Software Engineering, DevSecOps, Zero Trust Architecture, Qryptex"
+  includeWebSite={true}
+  faqs={faqs}
 >
   <Hero />
 
